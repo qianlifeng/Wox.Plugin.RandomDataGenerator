@@ -1,0 +1,463 @@
+{
+  "Id": "cd22fbe8-af21-47c9-8ead-9484ad5abc2b",
+  "Name": "i18n:plugin_name",
+  "Author": "qianlifeng",
+  "Version": "2.0.0",
+  "MinWoxVersion": "2.5.2",
+  "Description": "i18n:plugin_description",
+  "Icon": "relative:images/app.svg",
+  "TriggerKeywords": [
+    "random",
+    "rd"
+  ],
+  "Runtime": "WASM",
+  "Website": "https://github.com/qianlifeng/Wox.Plugin.RandomDataGenerator",
+  "Entry": "wox_plugin_randomdatagenerator.wasm",
+  "SupportedOS": [
+    "windows",
+    "linux",
+    "darwin"
+  ],
+  "Lifecycle": {
+    "Mode": "on_demand"
+  },
+  "Permissions": {
+    "Capabilities": [
+      "clipboard_write",
+      "plugin_tools"
+    ]
+  },
+  "Commands": [
+    {
+      "Command": "number",
+      "Aliases": [
+        "num",
+        "int"
+      ],
+      "Description": "i18n:cmd_number"
+    },
+    {
+      "Command": "uuid",
+      "Aliases": [
+        "guid"
+      ],
+      "Description": "i18n:cmd_uuid"
+    },
+    {
+      "Command": "password",
+      "Aliases": [
+        "pwd",
+        "pass"
+      ],
+      "Description": "i18n:cmd_password"
+    },
+    {
+      "Command": "email",
+      "Description": "i18n:cmd_email"
+    },
+    {
+      "Command": "name",
+      "Description": "i18n:cmd_name"
+    },
+    {
+      "Command": "phone",
+      "Description": "i18n:cmd_phone"
+    },
+    {
+      "Command": "color",
+      "Aliases": [
+        "hexcolor"
+      ],
+      "Description": "i18n:cmd_color"
+    },
+    {
+      "Command": "date",
+      "Description": "i18n:cmd_date"
+    },
+    {
+      "Command": "ip",
+      "Description": "i18n:cmd_ip"
+    },
+    {
+      "Command": "mac",
+      "Description": "i18n:cmd_mac"
+    },
+    {
+      "Command": "url",
+      "Description": "i18n:cmd_url"
+    },
+    {
+      "Command": "bool",
+      "Aliases": [
+        "boolean"
+      ],
+      "Description": "i18n:cmd_bool"
+    },
+    {
+      "Command": "hex",
+      "Description": "i18n:cmd_hex"
+    },
+    {
+      "Command": "lorem",
+      "Description": "i18n:cmd_lorem"
+    },
+    {
+      "Command": "words",
+      "Aliases": [
+        "word"
+      ],
+      "Description": "i18n:cmd_words"
+    },
+    {
+      "Command": "sentences",
+      "Aliases": [
+        "sentence"
+      ],
+      "Description": "i18n:cmd_sentences"
+    },
+    {
+      "Command": "paragraphs",
+      "Aliases": [
+        "paragraph",
+        "para"
+      ],
+      "Description": "i18n:cmd_paragraphs"
+    },
+    {
+      "Command": "country",
+      "Description": "i18n:cmd_country"
+    }
+  ],
+  "SettingDefinitions": [
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "default_count",
+        "Label": "i18n:setting_default_count",
+        "Tooltip": "i18n:setting_default_count_tip",
+        "DefaultValue": "1",
+        "MaxLines": 1,
+        "Validators": [
+          {
+            "Type": "is_number",
+            "Value": {
+              "IsInteger": true,
+              "IsFloat": false
+            }
+          }
+        ],
+        "Style": {
+          "Width": 160
+        }
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "number_min",
+        "Label": "i18n:setting_number_min",
+        "Tooltip": "i18n:setting_number_min_tip",
+        "DefaultValue": "1",
+        "MaxLines": 1,
+        "Validators": [
+          {
+            "Type": "is_number",
+            "Value": {
+              "IsInteger": false,
+              "IsFloat": true
+            }
+          }
+        ],
+        "Style": {
+          "Width": 160
+        }
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "number_max",
+        "Label": "i18n:setting_number_max",
+        "Tooltip": "i18n:setting_number_max_tip",
+        "DefaultValue": "100",
+        "MaxLines": 1,
+        "Validators": [
+          {
+            "Type": "is_number",
+            "Value": {
+              "IsInteger": false,
+              "IsFloat": true
+            }
+          }
+        ],
+        "Style": {
+          "Width": 160
+        }
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "password_length",
+        "Label": "i18n:setting_password_length",
+        "Tooltip": "i18n:setting_password_length_tip",
+        "DefaultValue": "16",
+        "MaxLines": 1,
+        "Validators": [
+          {
+            "Type": "is_number",
+            "Value": {
+              "IsInteger": true,
+              "IsFloat": false
+            }
+          }
+        ],
+        "Style": {
+          "Width": 160
+        }
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "select",
+      "Value": {
+        "Key": "password_charset",
+        "Label": "i18n:setting_password_charset",
+        "Tooltip": "i18n:setting_password_charset_tip",
+        "DefaultValue": "all",
+        "IsMulti": false,
+        "Options": [
+          {
+            "Label": "i18n:charset_all",
+            "Value": "all"
+          },
+          {
+            "Label": "i18n:charset_alnum",
+            "Value": "alnum"
+          },
+          {
+            "Label": "i18n:charset_letters",
+            "Value": "letters"
+          },
+          {
+            "Label": "i18n:charset_digits",
+            "Value": "digits"
+          }
+        ]
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "select",
+      "Value": {
+        "Key": "date_format",
+        "Label": "i18n:setting_date_format",
+        "Tooltip": "i18n:setting_date_format_tip",
+        "DefaultValue": "iso",
+        "IsMulti": false,
+        "Options": [
+          {
+            "Label": "i18n:date_iso",
+            "Value": "iso"
+          },
+          {
+            "Label": "i18n:date_datetime",
+            "Value": "datetime"
+          },
+          {
+            "Label": "i18n:date_unix",
+            "Value": "unix"
+          }
+        ]
+      },
+      "IsPlatformSpecific": false
+    }
+  ],
+  "PluginTools": [
+    {
+      "Name": "generate_random_data",
+      "Description": "i18n:tool_generate",
+      "InputSchema": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "number",
+              "uuid",
+              "password",
+              "email",
+              "name",
+              "phone",
+              "color",
+              "date",
+              "ip",
+              "mac",
+              "url",
+              "bool",
+              "hex",
+              "lorem",
+              "words",
+              "sentences",
+              "paragraphs",
+              "country"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 128
+          }
+        },
+        "required": [
+          "format"
+        ]
+      },
+      "OutputSchema": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "format",
+          "values"
+        ]
+      },
+      "Annotations": {
+        "ReadOnly": true,
+        "Destructive": false,
+        "Idempotent": false,
+        "RequiresUI": false
+      },
+      "Handler": "generate_random_data"
+    }
+  ],
+  "I18n": {
+    "en_US": {
+      "plugin_name": "Random Data Generator",
+      "plugin_description": "Generate random numbers, UUIDs, passwords, emails, names, colors, and more. Add a count, e.g. random number 10",
+      "cmd_number": "Random integers (count and optional range, e.g. number 10 1-100)",
+      "cmd_uuid": "Random UUID v4 values",
+      "cmd_password": "Random passwords (count and optional length)",
+      "cmd_email": "Random email addresses",
+      "cmd_name": "Random people names",
+      "cmd_phone": "Random phone numbers",
+      "cmd_color": "Random hex colors",
+      "cmd_date": "Random dates",
+      "cmd_ip": "Random IP addresses",
+      "cmd_mac": "Random MAC addresses",
+      "cmd_url": "Random URLs",
+      "cmd_bool": "Random true/false values",
+      "cmd_hex": "Random hex strings",
+      "cmd_lorem": "Random lorem text (words, sentences, or paragraphs)",
+      "cmd_words": "Random lorem words",
+      "cmd_sentences": "Random lorem sentences",
+      "cmd_paragraphs": "Random lorem paragraphs",
+      "cmd_country": "Random country names",
+      "setting_default_count": "Default count",
+      "setting_default_count_tip": "How many values to generate when no count is typed (1-100)",
+      "setting_number_min": "Number minimum",
+      "setting_number_min_tip": "Default lower bound for random number",
+      "setting_number_max": "Number maximum",
+      "setting_number_max_tip": "Default upper bound for random number",
+      "setting_password_length": "Password length",
+      "setting_password_length_tip": "Default password length (4-128)",
+      "setting_password_charset": "Password characters",
+      "setting_password_charset_tip": "Character set used when generating passwords",
+      "setting_date_format": "Date format",
+      "setting_date_format_tip": "How random dates are printed",
+      "charset_all": "Letters, digits, symbols",
+      "charset_alnum": "Letters and digits",
+      "charset_letters": "Letters only",
+      "charset_digits": "Digits only",
+      "date_iso": "YYYY-MM-DD",
+      "date_datetime": "YYYY-MM-DD HH:mm:ss",
+      "date_unix": "Unix timestamp",
+      "unknown_title": "Unknown format: %s",
+      "unknown_sub": "Try number, uuid, password, email, name, phone, color, date, ip, mac, url, bool, hex, lorem, words, sentences, paragraphs, country",
+      "capped_sub": "Count capped at %s",
+      "action_select": "Select",
+      "action_copy": "Copy",
+      "action_copy_json": "Copy JSON",
+      "action_copy_csv": "Copy comma-separated",
+      "action_regenerate": "Regenerate",
+      "notify_copied": "Copied to clipboard",
+      "notify_copy_failed": "Failed to copy",
+      "tool_generate": "Generate random values of a given format"
+    },
+    "zh_CN": {
+      "plugin_name": "随机数据生成",
+      "plugin_description": "生成随机数字、UUID、密码、邮箱、姓名、颜色等。可指定数量，例如 random number 10",
+      "cmd_number": "随机整数（数量和可选范围，如 number 10 1-100）",
+      "cmd_uuid": "随机 UUID v4",
+      "cmd_password": "随机密码（数量和可选长度）",
+      "cmd_email": "随机邮箱",
+      "cmd_name": "随机姓名",
+      "cmd_phone": "随机电话号码",
+      "cmd_color": "随机十六进制颜色",
+      "cmd_date": "随机日期",
+      "cmd_ip": "随机 IP 地址",
+      "cmd_mac": "随机 MAC 地址",
+      "cmd_url": "随机 URL",
+      "cmd_bool": "随机真/假",
+      "cmd_hex": "随机十六进制字符串",
+      "cmd_lorem": "随机 Lorem 文本（单词、句子或段落）",
+      "cmd_words": "随机 Lorem 单词",
+      "cmd_sentences": "随机 Lorem 句子",
+      "cmd_paragraphs": "随机 Lorem 段落",
+      "cmd_country": "随机国家/地区",
+      "setting_default_count": "默认数量",
+      "setting_default_count_tip": "未输入数量时生成多少条（1-100）",
+      "setting_number_min": "数字下限",
+      "setting_number_min_tip": "随机数字的默认最小值",
+      "setting_number_max": "数字上限",
+      "setting_number_max_tip": "随机数字的默认最大值",
+      "setting_password_length": "密码长度",
+      "setting_password_length_tip": "默认密码长度（4-128）",
+      "setting_password_charset": "密码字符集",
+      "setting_password_charset_tip": "生成密码时使用的字符",
+      "setting_date_format": "日期格式",
+      "setting_date_format_tip": "随机日期的输出格式",
+      "charset_all": "字母、数字、符号",
+      "charset_alnum": "字母和数字",
+      "charset_letters": "仅字母",
+      "charset_digits": "仅数字",
+      "date_iso": "YYYY-MM-DD",
+      "date_datetime": "YYYY-MM-DD HH:mm:ss",
+      "date_unix": "Unix 时间戳",
+      "unknown_title": "未知格式：%s",
+      "unknown_sub": "可用 number、uuid、password、email、name、phone、color、date、ip、mac、url、bool、hex、lorem、words、sentences、paragraphs、country",
+      "capped_sub": "数量已限制为 %s",
+      "action_select": "选择",
+      "action_copy": "复制",
+      "action_copy_json": "复制 JSON",
+      "action_copy_csv": "复制逗号分隔",
+      "action_regenerate": "重新生成",
+      "notify_copied": "已复制到剪贴板",
+      "notify_copy_failed": "复制失败",
+      "tool_generate": "按指定格式生成随机值"
+    }
+  }
+}
