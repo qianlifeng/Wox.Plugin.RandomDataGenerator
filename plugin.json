@@ -2,7 +2,7 @@
   "Id": "cd22fbe8-af21-47c9-8ead-9484ad5abc2b",
   "Name": "i18n:plugin_name",
   "Author": "qianlifeng",
-  "Version": "2.0.1",
+  "Version": "2.0.2",
   "MinWoxVersion": "2.5.2",
   "Description": "i18n:plugin_description",
   "Icon": "relative:images/app.svg",
