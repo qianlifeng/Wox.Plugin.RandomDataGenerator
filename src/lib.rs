@@ -30,8 +30,11 @@ const SETTING_DATE_FORMAT: &str = "date_format";
 
 const TOOL_GENERATE: &str = "generate_random_data";
 
-const COPY_ICON_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>"#;
-const EXECUTE_ICON_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5h5.5L9 22l10-13h-6z"/></svg>"#;
+const COPY_ICON_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>"#;
+const JSON_ICON_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4c-4 0-1 8-6 8 5 0 2 8 6 8M15 4c4 0 1 8 6 8-5 0-2 8-6 8"/></svg>"#;
+const CSV_ICON_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14"/></svg>"#;
+const REFRESH_ICON_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>"#;
+const EXECUTE_ICON_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5h5.5L9 22l10-13h-6z"/></svg>"#;
 
 const FIRST_NAMES: [&str; 30] = [
     "Ava", "Noah", "Mia", "Liam", "Zoe", "Ethan", "Luna", "Owen", "Ivy", "Caleb", "Nora", "Julian",
@@ -1056,7 +1059,11 @@ fn copy_action(api: &WoxApi, ctx: &Context, id: String, name: &str, text: String
         let msg = translate_or(act_ctx, act_api, "notify_copied", "Copied to clipboard");
         let _ = act_api.show_toast_msg(act_ctx, ShowToastMsgOption::new(msg));
     })
-    .with_icon(WoxImage::svg(COPY_ICON_SVG))
+    .with_icon(WoxImage::svg(match name {
+        "i18n:action_copy_json" => JSON_ICON_SVG,
+        "i18n:action_copy_csv" => CSV_ICON_SVG,
+        _ => COPY_ICON_SVG,
+    }))
     .with_default(is_default)
 }
 
@@ -1064,7 +1071,7 @@ fn regenerate_action(api: &WoxApi, ctx: &Context, id: String) -> QueryResultActi
     api.action_with_id(ctx, id, "i18n:action_regenerate", |act_ctx, act_api, _| {
         act_api.refresh_query(act_ctx, RefreshQueryParam::default().preserve_selected_index(true));
     })
-    .with_icon(WoxImage::svg(EXECUTE_ICON_SVG))
+    .with_icon(WoxImage::svg(REFRESH_ICON_SVG))
     .with_prevent_hide(true)
 }
 
